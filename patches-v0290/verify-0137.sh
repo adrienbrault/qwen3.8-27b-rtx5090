@@ -34,8 +34,8 @@ fi
 
 TEST_PREFIX=
 if [ -z "${PYTHON_BIN:-}" ]; then
-  LOCAL_PYTHON=<workspace>/ai/harness-llm-bench/.venv/bin/python
-  LOCAL_TORCH=<home>/.cache/uv/archive-v0/<id>
+  LOCAL_PYTHON=${LOCAL_PYTHON:-python3}   # a local venv with torch (site-specific)
+  LOCAL_TORCH=${LOCAL_TORCH:-}   # site-specific torch cache dir, optional
   LOCAL_BOOTSTRAP="$SCRIPT_DIR/work/test-bootstrap"
   if [ ! -x "$LOCAL_PYTHON" ] || [ ! -d "$LOCAL_TORCH" ] ||
     [ ! -f "$LOCAL_BOOTSTRAP/sitecustomize.py" ]; then

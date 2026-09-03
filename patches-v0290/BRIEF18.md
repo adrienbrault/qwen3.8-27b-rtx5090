@@ -19,7 +19,7 @@ constructed `VocabParallelEmbedding` modules through the UVA offloader after con
 and warns on unmatched selectors. Reference for the same idea in SGLang: PR sgl-project/sglang#37826 (Triton host gather;
 in vLLM the plain `F.embedding` on the UVA view plays that role — do NOT port the Triton kernel).
 
-## Inputs (all local, read-only; `$B` = `<local-tmp>/embed-offload`)
+## Inputs (all local, read-only; `$B` = `<scratchpad>/embed-offload`)
 
 - `$B/tree/vllm` — the vLLM package extracted from image `vllm-qwen38:v0290rc1-nvfp4kv-revival-prs` (rc1 + 0101–0134
   applied). Tree root = `$B/tree` (so `patch -p1 -d $B/tree` with `a/vllm/...` paths). Copy it before applying anything.
