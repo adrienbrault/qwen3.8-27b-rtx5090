@@ -11,6 +11,7 @@ This repository is public. It mirrors the serving configuration kept in a privat
 - Paths outside the documented host layout under `/srv/qwen5090`: home directories on any machine, macOS or Linux temp directories, assistant scratchpad directories, session identifiers.
 - Files that belong to other work. Stage explicit paths. `git add -A` and `git add .` are forbidden; an earlier sweep pushed another session's files into this repo.
 - Numbers that were not measured. A projection or an estimate does not go into a results table.
+- `refs/notes/*`: never pushed. The git-ai tool records Claude session ids in notes, and a pushed note is as public as a commit.
 
 Run `scripts/check-public-hygiene.sh` before every commit. It fails on the patterns above in the staged diff; `--tree` scans the whole checkout.
 
