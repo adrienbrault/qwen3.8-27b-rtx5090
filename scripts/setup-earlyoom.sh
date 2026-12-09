@@ -9,7 +9,7 @@ set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 dpkg -s earlyoom >/dev/null 2>&1 || apt-get install -y -q earlyoom >/dev/null
 cat > /etc/default/earlyoom <<'CFG'
-# managed by infra/flan/setup-earlyoom.sh
+# managed by the infrastructure repo's setup-earlyoom.sh
 EARLYOOM_ARGS="-m 5 -s 50 -r 300 --prefer '^(python3?(\.[0-9]+)?|pytest|node|java|pip3?|cc1plus|ld|make)$' --avoid '^(VLLM|vllm|dockerd|containerd|k3s|sshd|systemd|nvidia|netdata|zfs|txg)'"
 CFG
 systemctl enable --now earlyoom >/dev/null 2>&1 || true
