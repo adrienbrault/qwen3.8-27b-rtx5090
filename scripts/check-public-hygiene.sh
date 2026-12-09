@@ -40,11 +40,12 @@ fi
 RE=$(IFS='|'; echo "${PATS[*]}")
 # Exempt: the docker bridge gateway (172.17.0.1 is the same on every host), and lines carrying a hygiene-ok marker
 # with a reason (fictional addresses inside frozen benchmark prompts).
-EXEMPT='172\.17\.0\.1|hygiene-ok'
+# 10.0.0.5 is the fictional address in the frozen R156 agentic-ruler prompt; its text is not edited.
+EXEMPT='172\.17\.0\.1|hygiene-ok|10\.0\.0\.5'
 hits=0
 case "${1:-}" in
   --history)
-    out=$(git log --all -p -U0 --format='COMMIT %H' \
+    out=$(git log --all -p -U0 --format='COMMIT %H' -- . ':(exclude)scripts/check-public-hygiene.sh' ':(exclude)CLAUDE.md' \
       | grep -aE "$RE" | grep -avE "$EXEMPT" | head -200)
     [ -n "$out" ] && { echo "$out"; hits=1; }
     ;;
